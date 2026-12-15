@@ -1,5 +1,5 @@
-// Import custom network error class
-import { NetworkError } from "../utils/errorHandler.js";
+// Import custom NetworkError and DataError class
+import { NetworkError, DataError } from "../utils/errorHandler.js";
 
 // API endpoint to fetch a list of products (successful API request)
 const url = "https://dummyjson.com/products?limit=3"
@@ -18,7 +18,7 @@ const url = "https://dummyjson.com/products?limit=3"
 
 // Test Scenario 5: Fetch a single product to test invalid response structure
 // and product array validation
-// const url = "https://dummyjson.com/products/1"
+//const url = "https://dummyjson.com/products/1"
 
 // Interface for API product data
 interface ProductData {
@@ -51,7 +51,7 @@ export async function getProductsList(): Promise<ProductData[]> {
 
         // Validate whether the response contains a product array
         if (!data || !Array.isArray(data.products)) {
-            throw new Error("Invalid product data received from the API.")
+            throw new DataError("Invalid product data received from the API.")
         }
 
         // Return product data
@@ -63,6 +63,11 @@ export async function getProductsList(): Promise<ProductData[]> {
         // Handle network connection failures
         if (error instanceof TypeError) {
             throw new NetworkError("Unable to connect to the API.")
+        }
+
+        // Handle invalid JSON responses
+        else if (error instanceof SyntaxError) {
+            throw new DataError("Unable to parse the API response.")
         }
 
         // Propagate errors to the main application

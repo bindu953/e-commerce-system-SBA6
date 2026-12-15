@@ -1,5 +1,23 @@
+// Import custom DataError class
+import { DataError } from "./errorHandler.js"
+
 // Calculate the discount amount for a product
 export function calculateDiscount(price: number, discountPercentage: number): number {
+
+    // Validate product price
+    if (!Number.isFinite(price) || price < 0) {
+        throw new DataError("Invalid product price.")
+    }
+
+    // Validate discount percentage
+    if (!Number.isFinite(discountPercentage) ||
+        discountPercentage < 0 ||
+        discountPercentage > 100) {
+
+        throw new DataError(
+            "Discount percentage must be between 0 and 100."
+        )
+    }
 
     //Calculate discount amount from discountPercentage
     const discountAmount = price * (discountPercentage / 100)
