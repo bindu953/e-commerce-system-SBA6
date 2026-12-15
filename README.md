@@ -33,7 +33,7 @@ src/
 │   ├── discountCalculator.ts
 │   ├── taxCalculator.ts
 │   └── errorHandler.ts
-└── main.ts
+└── index.ts
 ```
 
 ## Installation and Execution
@@ -55,7 +55,7 @@ npx tsc
 ### 3. Run the application
 
 ```bash
-node dist/main.js
+node dist/index.js
 ```
 
 ## API Reference
