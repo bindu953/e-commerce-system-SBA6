@@ -11,7 +11,10 @@ A console-based application developed using TypeScript for the TypeScript and Ad
 - Calculate discount amounts and discounted prices.
 - Apply a 3% tax rate for groceries and 4.75% for all other categories.
 - Calculate and display the final price after discount and tax.
-- Handle HTTP errors, network failures, and unexpected API response structures.
+- Validate product prices, discount percentages, and product categories.
+- Handle HTTP errors and network failures using the custom NetworkError class.
+- Handle invalid API response structures, JSON parsing errors, and invalid calculation inputs using the custom DataError class.
+- Manage different types of errors using a reusable error-handling function.
 
 ## Technologies Used
 
@@ -65,20 +68,47 @@ node dist/index.js
 
 ## Test Scenarios
 
+### API Testing
+
 The following API test URLs are available in `src/services/apiService.ts`. Uncomment only one URL at a time, compile, and run the application.
 
 | Test Scenario | Expected Result |
 | --- | --- |
 | Successful API request | Display three products and calculated prices |
-| Invalid API endpoint | Display an HTTP 404 error |
+| Invalid API endpoint | Display NetworkError with HTTP status |
 | Grocery products | Apply a reduced tax rate of 3% |
 | Beauty products | Apply a standard tax rate of 4.75% |
-| Invalid domain | Display a network connection error |
-| Single-product response | Display an invalid product data error |
+| Invalid domain | Display NetworkError for connection failure |
+| Single-product response | Display DataError for invalid response structure |
 
-Calculator examples are also included as commented statements in the utility files.
+### Calculator Testing
+
+The following scenarios can be used to verify discount calculations, tax calculations, and input validation.
+
+| Test Scenario | Expected Result |
+| --- | --- |
+| 10% discount on a $100 product | Discount amount of $10 |
+| Product with no discount | Discount amount of $0 |
+| 100% discount on a $100 product | Discount amount of $100 |
+| Grocery product priced at $100 | Tax amount of $3 |
+| Beauty product priced at $100 | Tax amount of $4.75 |
+| Negative or invalid product price | DataError |
+| Negative discount percentage | DataError |
+| Discount percentage greater than 100 | DataError |
+| Empty or invalid product category | DataError |
+
+Calculator testing examples are included as commented statements in the utility files.
 
 Restore the default API URL and comment out testing statements before running the normal application.
+
+## Error Handling
+
+The application implements two custom error classes:
+
+- `NetworkError`: Handles unsuccessful HTTP responses and network connection failures.
+- `DataError`: Handles invalid API response structures, JSON parsing errors, invalid prices, discount percentages, and product categories.
+
+The reusable `handleError()` function uses `instanceof` to identify different error types and display appropriate error messages.
 
 ## Calculation Approach
 
