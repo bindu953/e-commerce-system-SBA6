@@ -15,7 +15,7 @@ I also encountered module resolution errors while executing TypeScript files dir
 
 ## 3. How did you handle asynchronous operations and error management?
 
-I used the Fetch API with `async/await` and typed Promises to retrieve product data asynchronously. I implemented `try/catch/finally` blocks, checked `response.ok`, and validated the API response structure.
+I used the Fetch API with `async/await` and typed Promises to retrieve product data asynchronously. I organized the main application within an asynchronous `main()` function to improve code organization and manage the application execution flow. I implemented `try/catch/finally` blocks, checked `response.ok`, and validated the API response structure.
 
 I created custom `NetworkError` and `DataError` classes to handle HTTP errors, network failures, invalid JSON responses, and invalid data. I also implemented validation for product prices, discount percentages, and categories. A reusable `handleError()` function uses `instanceof` to identify and handle different error types gracefully.
 
